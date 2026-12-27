@@ -98,6 +98,18 @@ const start = () => {
     box.hidden = false;
   }).catch(() => {});
 
+  // Every page starts as Ecwid's plain template until this file loads. Chrome and Edge can
+  // prepare the next page while the pointer is on its link, so it opens already styled.
+  if (HTMLScriptElement.supports?.('speculationrules')) {
+    const rules = D.createElement('script');
+    rules.type = 'speculationrules';
+    rules.textContent = JSON.stringify({ prerender: [{ eagerness: 'moderate', where: { and: [
+      { or: [{ href_matches: '/' }, { href_matches: '/products*' }, { href_matches: '/products/*' }] },
+      { not: { href_matches: '/products/cart*' } }, { not: { href_matches: '/products/account*' } }, { not: { href_matches: '/products/checkout*' } },
+    ] } }] });
+    D.head.append(rules);
+  }
+
   // Touch Ecwid only after it says it is ready; calling it earlier breaks its cart.
   const wait = setInterval(() => {
     const E = window.Ecwid;
