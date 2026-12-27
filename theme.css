@@ -228,3 +228,7 @@ body.vt { background: var(--vt-page); }
   .vt-main .vt-logo { font-size: clamp(16px, 5.4vw, 26px); }
   .vt-foot .vt-logo { font-size: 24px; }
 }
+
+/* Ecwid inverts primary button text; keep it black on the accent color */
+.vt .ec-store .form-control--button .form-control__button-text { filter: none !important; }
+.vt .ec-store .product-details .ec-label::before { display: none !important; }
