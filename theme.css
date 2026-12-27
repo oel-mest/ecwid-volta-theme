@@ -232,3 +232,9 @@ body.vt { background: var(--vt-page); }
 /* Ecwid inverts primary button text; keep it black on the accent color */
 .vt .ec-store .form-control--button .form-control__button-text { filter: none !important; }
 .vt .ec-store .product-details .ec-label::before { display: none !important; }
+
+/* long category names: links that don't fit on one row are hidden whole, not overlapped */
+@media (min-width: 1025px) {
+  .vt-nav nav { flex-wrap: wrap; column-gap: 26px; row-gap: 0; height: 54px; }
+  .vt-nav nav a { flex: none; height: 54px; }
+}
